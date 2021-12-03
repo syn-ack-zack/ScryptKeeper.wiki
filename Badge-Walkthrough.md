@@ -1,4 +1,4 @@
-## Overview
+## Overview and Setup
 
 To unlock the full capabilities of the badge four challenges must be solved. There is a fifth challenge which offered points for the CTF at the time of the conference but has no bearing on any additional functionality of the ScryptKeeper. The badge has a visual progress indicator by way of the LEDs along the exposed brain. The number of pulsing red diodes will tell you which challenge you are currently on. 
 
