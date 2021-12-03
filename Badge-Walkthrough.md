@@ -111,3 +111,18 @@ Using an available tool can help assist with the recovery: https://github.com/Ro
 <img src="https://i.imgur.com/Ii3bfoB.png" width="600" height="400">
 
 
+## Cheat Code (Safe Mode)
+
+Is your badge locked but can't bother with all that nonsense. CircuitPython will skip our boot code if a RESET is triggered during initial boot. If you watch the right eye it will flash yellow for a second or two, a RESET must be triggered during this time. A RESET pad is exposed near the lanyard hole on the back of the badge. Shorting this pad to a ground will trigger a reset. Once a reset is triggered, tap the pad again while the eye is still flashing yellow to boot into safe mode. 
+
+Here's more information from Adafruit about Safe Mode 
+
+https://learn.adafruit.com/welcome-to-circuitpython/troubleshooting
+
+This image shows the RESET pad and the closest ground pin. Using a wire to connect those two momentarily will act as a RESET button press. 
+
+<img src="https://i.imgur.com/kgHe3he.jpg" width="600" height="400">
+
+If you are successful you should see a drive mounted called SCRYPTKEEPR, go into here a change the _state_ file to the value of 5. This will indicate a fully unlocked badge without doing all the work :)
+
+
