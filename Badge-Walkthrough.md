@@ -6,6 +6,8 @@ To get started you will need a way to read and write serial data. The badge has 
 
 Establish a connection to the CircuitPython object after the badge is connected and use a 9600 Baud Rate. You should be able to see text on the output screen. You will use the send box below to supply input to solve each challenge. If you are communicating with the badge in an interactive method like with the screen utility, then unfortunately input is bugged and will not properly display as you type. A tool like webserial.app which breaks out the send feature makes it easier to supply input to the badge
 
+<img src="https://i.imgur.com/D2xD6bx.png" width="600" height="400">
+
 ## Challenge 1 
 
 The serial console shows the following on repeat
@@ -44,7 +46,7 @@ As far as cipher's go this one is pretty straightforward. A rotation or Cesaer c
 
 `The ScryptKeeper is wearing a disguise. Find the Vendor ID and Product ID - HTH{VID:PID}`
 
-We must find the VID and PID values of the badge and supply them in the form of HTH{VID:PID} to complete this challenge. There are multiple ways to discover this information based on your Operating System. For Windows you can use the Device Manager properties and filter on Hardware IDs. On Linux you can simply use the _lsusb_ utility. If you want to change the identifiers for your badge then you can [update them here](https://github.com/syn-ack-zack/ScryptKeeper/blob/main/ScryptKeeper/Firmware/src-circuitpython-fork/ports/atmel-samd/boards/qtpy_m0_haxpress/mpconfigboard.mk) and rebuild a new UF2 firmware image. This lets you spoof whatever device you choose.
+We must find the VID and PID values of the badge and supply them in the form of HTH{VID:PID} to complete this challenge. There are multiple ways to discover this information based on your operating system. For Windows you can use the Device Manager properties and filter on Hardware IDs. On Linux you can simply use the _lsusb_ utility. If you want to change the identifiers for your badge then you can [update them here](https://github.com/syn-ack-zack/ScryptKeeper/blob/main/ScryptKeeper/Firmware/src-circuitpython-fork/ports/atmel-samd/boards/qtpy_m0_haxpress/mpconfigboard.mk) and rebuild a new UF2 firmware image. This lets you spoof whatever device you choose.
 
 <img src="https://i.imgur.com/ETIKhvS.png" width="600" height="50">
 <br>
@@ -83,13 +85,18 @@ The clue here is You Art = UART. UART is a common and simple serial protocol for
 
 Once you have your hands on some hardware hacking tools to inspect UART traffic the next step is to identify the RX and TX pins. You can reference the chip markings as an ATSAMD21E microcontroller and reference the pinout in the specification documents in attempts to try to follow the traces to each pair of breakout pins to identify RX/TX. Or simply try each pair until we can read some data. The bottom left pair of pins are the desired UART connection points. After connecting jumper wires to the RX/TX pins the same process to communicate with the badge over serial can be done with the FTDI adapter / Arduino to read the UART stream. Simply connect to the device in your preferred app except set your Baud Rate to 115200 for better results here. 
 
+<img src="https://i.imgur.com/DhFYLsn.jpeg" width="600" height="500">
+
 If all goes well you should see a challenge flag beaconing out over this hidden serial channel. Hold the nose to enter this final flag and unlock your badge! 
 
 `HTH{3n73rTh3SCRYPT}`
 
+<img src="https://i.imgur.com/ipsUyQM.png" width="600" height="500">
+
 Congrats! Reboot your badge to see that your filesystem is now unlocked and your badge state is brand new. Fancy bling modes, a mouse jiggler, and a rubber ducky platform are now available to you. 
 
-<img src="https://i.imgur.com/ipsUyQM.png" width="600" height="400">
+<img src="https://i.imgur.com/HPZaIBx.png" width="900" height="300">
+
 
 ## Challenge 5 (Points Only)
 
