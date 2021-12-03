@@ -1,6 +1,8 @@
 ## Overview and Setup
 
-To unlock the full capabilities of the badge four challenges must be solved. There is a fifth challenge which offered points for the CTF at the time of the conference but has no bearing on any additional functionality of the ScryptKeeper. The badge has a visual progress indicator by way of the LEDs along the exposed brain. The number of pulsing red diodes will tell you which challenge you are currently on. 
+To unlock the full capabilities of the badge four challenges must be solved. There is a fifth challenge which offered points for the CTF at the time of the conference but has no bearing on any additional functionality of the ScryptKeeper. The badge has a visual progress indicator by way of the LEDs along the exposed brain. The number of pulsing red diodes will tell you which challenge you are currently on. The badge also has 3 main touch zones which will be used throughout the challenges and especially when unlocked. 
+
+<img src="https://i.imgur.com/4y4Pp02.jpg" width="400" height="500">
 
 To get started you will need a way to read and write serial data. The badge has an obvious USB port to provide the medium for which this serial communication will happen. Once connected to a computer there are multiple ways to establish and read this stream. The easiest solution agnostic of operating system is to leverage a web based app where the browser can handle setting up the USB connection. Many sites like this exist, here is one example: https://webserial.app/ 
 
